@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 12 Hub</title>
+<meta name="description" content="Mark calculator and study files for Grade 12 Physics.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='12' fill='%231F4E79'/><ellipse cx='50' cy='50' rx='44' ry='16' fill='none' stroke='%231F4E79' stroke-width='6'/><ellipse cx='50' cy='50' rx='44' ry='16' fill='none' stroke='%23E65100' stroke-width='6' transform='rotate(60 50 50)'/><ellipse cx='50' cy='50' rx='44' ry='16' fill='none' stroke='%231F4E79' stroke-width='6' transform='rotate(120 50 50)'/></svg>">
+<style>
+  :root {
+    --bg: #F4F7FA; --card: #FFFFFF; --ink: #1D2A35; --muted: #5F7181; --line: #DCE3EA;
+    --accent: #1F4E79; --accent-2: #E65100; --good: #2E7D32; --bad: #C62828; --chip: #EAF1F8;
+    --shadow: 0 1px 2px rgba(16,32,48,.06), 0 4px 16px rgba(16,32,48,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F151B; --card: #18212A; --ink: #E6EDF3; --muted: #93A4B4; --line: #2A3743;
+      --accent: #6FA8DC; --accent-2: #FF9E57; --good: #6CC36F; --bad: #FF7A7A; --chip: #1F2D3A;
+      --shadow: 0 1px 2px rgba(0,0,0,.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F151B; --card: #18212A; --ink: #E6EDF3; --muted: #93A4B4; --line: #2A3743;
+    --accent: #6FA8DC; --accent-2: #FF9E57; --good: #6CC36F; --bad: #FF7A7A; --chip: #1F2D3A;
+    --shadow: 0 1px 2px rgba(0,0,0,.3);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px 48px; }
+  header { padding: 28px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -.01em; }
+  h1 span { color: var(--accent-2); }
+  .tag { color: var(--muted); margin: 2px 0 0; font-size: 14px; }
+  nav.tabs { display: flex; gap: 6px; margin: 16px 0; border-bottom: 1px solid var(--line); }
+  nav.tabs button { background: none; border: 0; padding: 10px 14px; font: inherit; color: var(--muted);
+    border-bottom: 3px solid transparent; cursor: pointer; font-weight: 600; }
+  nav.tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .card h2 { margin: 0 0 4px; font-size: 18px; }
+  .hint { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+  .grid-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stat { background: var(--chip); border-radius: 12px; padding: 14px; }
+  .stat .k { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .stat .v { font-size: 28px; font-weight: 700; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 6px 6px; text-transform: uppercase; letter-spacing: .03em; }
+  td { padding: 4px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+  input, select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; width: 100%; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+  td.pct { font-weight: 600; white-space: nowrap; }
+  .btn { font: inherit; font-weight: 600; border-radius: 9px; padding: 9px 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.ghost { background: none; border-color: transparent; color: var(--muted); padding: 6px 8px; }
+  .btn.ghost:hover { color: var(--bad); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .target { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; font-weight: 600; }
+  .result { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--chip); font-size: 15.5px; }
+  .result b.big { font-size: 26px; display: block; }
+  .ok { color: var(--good); } .no { color: var(--bad); }
+  .files { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .file { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  .file .ico { flex: 0 0 40px; height: 48px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
+  .file h3 { margin: 0; font-size: 15.5px; }
+  .file p { margin: 2px 0 8px; color: var(--muted); font-size: 13.5px; }
+  .file a { color: var(--accent); font-weight: 600; text-decoration: none; margin-right: 12px; font-size: 14px; }
+  .file a:hover { text-decoration: underline; }
+  .chip { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--accent); margin-bottom: 4px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 24px; }
+  .theme { font-size: 13px; padding: 6px 10px; white-space: nowrap; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) {
+    .target, .files { grid-template-columns: 1fr; }
+    .grid-stats { gap: 8px; }
+    .stat { padding: 10px; } .stat .v { font-size: 20px; } .stat .k { font-size: 10.5px; }
+    thead { display: none; }
+    tbody tr { display: grid; grid-template-columns: 1fr 1fr 0.8fr auto auto; gap: 6px; align-items: center;
+      padding: 10px 0; border-top: 1px solid var(--line); }
+    tbody td { border: 0; padding: 0; }
+    tbody td:first-child { grid-column: 1 / -1; }
+    td.pct { min-width: 54px; text-align: right; }
+    h1 { font-size: 22px; }
+  }
+
+  .cat { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+  .cat-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .cat-head h3 { margin: 0; font-size: 16px; }
+  .cat-head .w { font-size: 12px; font-weight: 700; color: var(--accent-2); background: var(--chip); padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+  .cat-head .avgc { font-weight: 700; color: var(--accent); }
+  .single { display: flex; gap: 10px; align-items: center; }
+  .single input { max-width: 170px; }
+  .breakdown { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+  .bd { background: var(--chip); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; }
+  .bd b { display: block; font-size: 16px; color: var(--ink); }
+  @media (max-width: 640px) { .breakdown { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Physics 12 <span>Hub</span></h1>
+      <p class="tag">Track your marks · plan for the mark you want · grab study files</p>
+    </div>
+    <button class="btn theme" id="themeBtn" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="calc">Mark calculator</button>
+    <button role="tab" aria-selected="false" data-tab="files">Study files</button>
+  </nav>
+
+  <section id="tab-calc">
+    <div class="card">
+      <div class="grid-stats">
+        <div class="stat"><div class="k">Current mark</div><div class="v" id="avg">—</div></div>
+        <div class="stat"><div class="k">Marks entered</div><div class="v" id="count">0</div></div>
+        <div class="stat"><div class="k">Course counted</div><div class="v" id="wsum">0%</div></div>
+      </div>
+      <div class="breakdown" id="breakdown"></div>
+      <p class="hint" style="margin:10px 0 0">Weighting: Unit tests 40% · Quizzes 20% · Gizmos 10% · Participation 10% · Final exam 20%. Categories with no marks yet are left out of your current mark.</p>
+    </div>
+
+    <div class="card" id="cats"></div>
+
+    <div class="card">
+      <h2>What do I need?</h2>
+      <p class="hint">Pick what's coming up next and the final mark you're aiming for.</p>
+      <div class="target">
+        <div><label for="goal">Goal final mark (%)</label><input id="goal" type="number" inputmode="decimal" min="0" max="100" value="90"></div>
+        <div><label for="mode">Coming up next</label>
+          <select id="mode">
+            <option value="exam">Final exam (20%)</option>
+            <option value="tests">Next unit test</option>
+            <option value="quizzes">Next quiz</option>
+          </select></div>
+        <div><label>&nbsp;</label><div class="hint" id="modeHint" style="margin:6px 0 0"></div></div>
+      </div>
+      <div class="result" id="need">Add at least one mark to get started.</div>
+    </div>
+    <p class="hint">🔒 Your marks are saved only in your own browser. Nobody else (not even the person who made this site) can see them.</p>
+  </section>
+
+  <!-- ============ FILES ============ -->
+  <section id="tab-files" hidden>
+    <div class="files">
+      <div class="file"><div class="ico">PDF</div><div>
+        <span class="chip">Unit 2 · Energy &amp; Momentum</span>
+        <h3>Unit 2 Review + Practice Test</h3>
+        <p>Formula summary, a full practice test, and worked answers.</p>
+        <a href="files/unit2-review.pdf" target="_blank" rel="noopener">View</a><a href="files/unit2-review.pdf" download>Download</a>
+      </div></div>
+      <div class="file"><div class="ico">PDF</div><div>
+        <span class="chip">Unit 3 · Fields (Ch 6–8)</span>
+        <h3>Unit 3 Fields Practice</h3>
+        <p>15 true/false + 12 calculation questions with work space and an answer key.</p>
+        <a href="files/unit3-practice.pdf" target="_blank" rel="noopener">View</a><a href="files/unit3-practice.pdf" download>Download</a>
+      </div></div>
+      <div class="file"><div class="ico">PDF</div><div>
+        <span class="chip">Ch 9 · Waves &amp; Light</span>
+        <h3>Ch 9 Visual Notes</h3>
+        <p>Diagrams + formulas for 9.1–9.5 and common traps.</p>
+        <a href="files/ch9-visual-notes.pdf" target="_blank" rel="noopener">View</a><a href="files/ch9-visual-notes.pdf" download>Download</a>
+      </div></div>
+      <div class="file"><div class="ico">PDF</div><div>
+        <span class="chip">Ch 9 · Waves &amp; Light</span>
+        <h3>Ch 9 Multiple Choice (30)</h3>
+        <p>Definition and calculation questions with explanations.</p>
+        <a href="files/ch9-mc-practice.pdf" target="_blank" rel="noopener">View</a><a href="files/ch9-mc-practice.pdf" download>Download</a>
+      </div></div>
+    </div>
+  </section>
+
+  <footer>Made for our Physics 12 class. These are unofficial study files, so always check against class notes.</footer>
+</div>
+
+<script>
+(function () {
+  const KEY = "physics12hub.v2";
+  const CATS = [
+    { id: "tests", name: "Unit tests", w: 40, list: true },
+    { id: "quizzes", name: "Quizzes", w: 20, list: true },
+    { id: "gizmos", name: "Gizmos", w: 10, list: true },
+    { id: "part", name: "Participation", w: 10, list: false },
+    { id: "exam", name: "Final exam", w: 20, list: false }
+  ];
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  };
+  const blank = () => ({ name: "", score: "", outOf: "" });
+  let state = store.get() || {
+    tests: [{ name: "Unit 1 Test", score: "", outOf: "" }], quizzes: [blank()], gizmos: [blank()],
+    part: "", exam: "", goal: 90, mode: "exam", theme: null
+  };
+  const save = () => store.set(state);
+  const $ = (id) => document.getElementById(id);
+  const num = (v) => { const n = parseFloat(v); return isFinite(n) ? n : null; };
+  const fmt = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  const esc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+  function applyTheme() { state.theme ? document.documentElement.setAttribute("data-theme", state.theme) : document.documentElement.removeAttribute("data-theme"); }
+  $("themeBtn").addEventListener("click", () => {
+    const dark = state.theme ? state.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    state.theme = dark ? "light" : "dark"; applyTheme(); save();
+  });
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("nav.tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
+    $("tab-calc").hidden = b.dataset.tab !== "calc"; $("tab-files").hidden = b.dataset.tab !== "files";
+  }));
+
+  const pct = (r) => { const s = num(r.score), o = num(r.outOf); return (s !== null && o) ? s / o * 100 : null; };
+  function catInfo(c) {
+    if (c.list) {
+      const ps = state[c.id].map(pct).filter((p) => p !== null);
+      return { n: ps.length, sum: ps.reduce((a, b) => a + b, 0), avg: ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : null };
+    }
+    const v = num(state[c.id]); return { n: v === null ? 0 : 1, sum: v || 0, avg: v };
+  }
+
+  function renderCats() {
+    const box = $("cats"); box.innerHTML = '<h2>Your marks</h2><p class="hint">Each item counts equally inside its category. Your category average is then weighted.</p>';
+    CATS.forEach((c) => {
+      const d = document.createElement("div"); d.className = "cat";
+      let inner = `<div class="cat-head"><h3>${c.name}<span class="w">${c.w}%</span></h3><span>avg: <span class="avgc" id="avg-${c.id}">—</span></span></div>`;
+      if (c.list) {
+        inner += `<table><thead><tr><th>Name</th><th>Score</th><th>Out of</th><th>%</th><th></th></tr></thead><tbody>`;
+        state[c.id].forEach((r, i) => {
+          inner += `<tr>
+            <td><input aria-label="Name" placeholder="Name" value="${esc(r.name)}" data-c="${c.id}" data-i="${i}" data-f="name"></td>
+            <td><input aria-label="Score" placeholder="Score" type="number" inputmode="decimal" min="0" value="${esc(r.score)}" data-c="${c.id}" data-i="${i}" data-f="score"></td>
+            <td><input aria-label="Out of" placeholder="Out of" type="number" inputmode="decimal" min="0" value="${esc(r.outOf)}" data-c="${c.id}" data-i="${i}" data-f="outOf"></td>
+            <td class="pct" id="p-${c.id}-${i}">—</td>
+            <td><button class="btn ghost" aria-label="Remove" data-del="${c.id}" data-i="${i}">✕</button></td></tr>`;
+        });
+        inner += `</tbody></table><div class="row" style="margin-top:8px"><button class="btn" data-add="${c.id}" type="button">+ Add ${c.name === "Quizzes" ? "quiz" : c.name.toLowerCase().replace(/s$/, "")}</button></div>`;
+      } else {
+        const ph = c.id === "exam" ? "Not written yet" : "e.g. 95";
+        inner += `<div class="single"><input aria-label="${c.name} %" placeholder="${ph}" type="number" inputmode="decimal" min="0" max="100" value="${esc(state[c.id])}" data-single="${c.id}"><span class="hint" style="margin:0">%</span></div>`;
+      }
+      d.innerHTML = inner; box.appendChild(d);
+    });
+    box.querySelectorAll("input[data-c]").forEach((inp) => inp.addEventListener("input", (e) => {
+      const t = e.target; state[t.dataset.c][+t.dataset.i][t.dataset.f] = t.value; save(); compute();
+    }));
+    box.querySelectorAll("input[data-single]").forEach((inp) => inp.addEventListener("input", (e) => {
+      state[e.target.dataset.single] = e.target.value; save(); compute();
+    }));
+    box.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
+      state[b.dataset.del].splice(+b.dataset.i, 1); if (!state[b.dataset.del].length) state[b.dataset.del].push(blank()); save(); renderCats();
+    }));
+    box.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
+      state[b.dataset.add].push(blank()); save(); renderCats();
+      const ins = box.querySelectorAll(`input[data-c="${b.dataset.add}"][data-f="name"]`); ins[ins.length - 1].focus();
+    }));
+    compute();
+  }
+
+  function compute() {
+    let S = 0, W = 0, count = 0; const info = {};
+    CATS.forEach((c) => {
+      const inf = catInfo(c); info[c.id] = inf; count += inf.n;
+      if (c.list) state[c.id].forEach((r, i) => { const el = $(`p-${c.id}-${i}`); const p = pct(r); if (el) el.textContent = p === null ? "—" : fmt(p) + "%"; });
+      const a = $("avg-" + c.id); if (a) a.textContent = inf.avg === null ? "—" : fmt(inf.avg) + "%";
+      if (inf.avg !== null) { S += c.w * inf.avg; W += c.w; }
+    });
+    const cur = W ? S / W : null;
+    $("avg").textContent = cur === null ? "—" : fmt(cur) + "%";
+    $("count").textContent = count;
+    $("wsum").textContent = W + "%";
+    $("breakdown").innerHTML = CATS.map((c) => `<div class="bd">${c.name}<b>${info[c.id].avg === null ? "—" : fmt(info[c.id].avg) + "%"}</b></div>`).join("");
+
+    const goal = num(state.goal); const out = $("need"); const mode = state.mode;
+    const c = CATS.find((x) => x.id === mode); const inf = info[mode];
+    $("modeHint").textContent = mode === "exam" ? "Uses the 20% exam weight." : `Assumes 1 more ${mode === "tests" ? "unit test" : "quiz"} and everything else stays the same.`;
+    if (cur === null) { out.innerHTML = "Add at least one mark to get started."; return; }
+    if (goal === null) { out.innerHTML = "Enter a goal mark."; return; }
+    // weights/sums of every OTHER category that has marks
+    let So = 0, Wo = 0;
+    CATS.forEach((k) => { if (k.id !== mode && info[k.id].avg !== null) { So += k.w * info[k.id].avg; Wo += k.w; } });
+    const Wall = Wo + c.w;
+    let need, what;
+    if (mode === "exam") {
+      if (num(state.exam) !== null) { out.innerHTML = "You've already entered an exam mark, so your current mark above is basically final 🎓"; return; }
+      need = (goal * Wall - So) / c.w; what = "on the final exam";
+    } else {
+      const catAvgNeeded = (goal * Wall - So) / c.w;
+      need = catAvgNeeded * (inf.n + 1) - inf.sum;
+      what = `on your next ${mode === "tests" ? "unit test" : "quiz"}`;
+    }
+    let verdict;
+    if (need > 100) verdict = `<span class="no">Over 100%, so ${goal}% isn't reachable from this one alone. Try a lower goal, or plan to boost other categories too.</span>`;
+    else if (need <= 0) verdict = `<span class="ok">You'd hit ${goal}% even with a 0. 🎉</span>`;
+    else if (need <= cur) verdict = `<span class="ok">That's at or below your current mark. Keep it up 💪</span>`;
+    else verdict = `That's <b>${fmt(need - cur)}%</b> above your current mark.`;
+    out.innerHTML = `To get <b>${goal}%</b>, you need about<b class="big">${need > 100 || need <= 0 ? "—" : fmt(need) + "%"}</b>${what}. ${verdict}`;
+  }
+
+  $("goal").value = state.goal; $("mode").value = state.mode;
+  $("goal").addEventListener("input", (e) => { state.goal = e.target.value; save(); compute(); });
+  $("mode").addEventListener("change", (e) => { state.mode = e.target.value; save(); compute(); });
+  applyTheme(); renderCats();
+})();
+</script>
+</body>
+</html>
